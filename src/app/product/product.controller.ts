@@ -1,18 +1,23 @@
 import {
-  Controller,
-  Get,
-  Post,
   Body,
-  Patch,
-  Param,
+  Controller,
   Delete,
+  Get,
   HttpCode,
-  BadRequestException,
-  NotFoundException,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
 } from '@nestjs/common';
-import { ProductService } from './product.service.js';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
+import { Product, ProductService } from './product.service.js';
+
+interface ApiResponse<T> {
+  success: boolean;
+  message?: string;
+  data: T;
+}
 
 @Controller('product')
 export class ProductController {
@@ -20,32 +25,54 @@ export class ProductController {
 
   @Post()
   @HttpCode(201)
-  create(@Body() createProductDto: CreateProductDto) {
-    let x = false;
-    if (x == false) {
-      throw new NotFoundException('product not found');
-    }
-    return this.productService.create(createProductDto);
+  create(@Body() createProductDto: CreateProductDto): ApiResponse<Product> {
+    const product = this.productService.create(createProductDto);
+    return {
+      success: true,
+      message: 'Product created successfully',
+      data: product,
+    };
   }
 
   @Get()
-  findAll() {
-    return this.productService.findAll();
+  findAll(): ApiResponse<Product[]> {
+    const products = this.productService.findAll();
+    return {
+      success: true,
+      message: 'Products retrieved successfully',
+      data: products,
+    };
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.productService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number): ApiResponse<Product> {
+    const product = this.productService.findOne(id);
+    return {
+      success: true,
+      data: product,
+    };
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateProductDto: UpdateProductDto) {
-    return this.productService.update(+id, updateProductDto);
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateProductDto: UpdateProductDto,
+  ): ApiResponse<Product> {
+    const product = this.productService.update(id, updateProductDto);
+    return {
+      success: true,
+      message: 'Product updated successfully',
+      data: product,
+    };
   }
 
-  @HttpCode(204)
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.productService.remove(+id);
+  remove(@Param('id', ParseIntPipe) id: number): ApiResponse<Product> {
+    const product = this.productService.remove(id);
+    return {
+      success: true,
+      message: 'Product deleted successfully',
+      data: product,
+    };
   }
 }
