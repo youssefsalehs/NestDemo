@@ -8,10 +8,13 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  UseFilters,
 } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
-import { Product, ProductService } from './product.service.js';
+import { ProductService } from './product.service.js';
+import { Product } from './entities/product.entity.js';
+import { GlobalExceptionFilter } from '../filter/http-exception.filter.js';
 
 interface ApiResponse<T> {
   success: boolean;

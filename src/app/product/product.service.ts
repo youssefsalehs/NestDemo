@@ -1,13 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
-
-export interface Product {
-  id: number;
-  name: string;
-  price: number;
-  description?: string;
-}
+import { Product } from './entities/product.entity.js';
 
 @Injectable()
 export class ProductService {
